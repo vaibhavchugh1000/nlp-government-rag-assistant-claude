@@ -129,7 +129,7 @@ d.save("18_feedback_loop")
 
 # 19 roadmap
 d=D(1600,520); X=[10,412,814,1216]; W=374
-R_=[("Stage 1: correct and measure","green",["unit, API and integration tests","token-sized chunks, re-index","relative paths, retry after failure","valid JSON answers, error codes","timings logged","golden set and first baseline"]),
+R_=[("Stage 1: correct and measure","green",["restore Gemini access","API and integration tests","token-sized chunks, re-index","relative paths, retry after failure","valid JSON answers, error codes","timings logged","golden set and first baseline"]),
 ("Stage 2: promised features","blue",["follow-up questions in a session","Hindi OCR, language choice","replace and delete documents","DOCX tables","feedback review page"]),
 ("Stage 3: safe to share","purple",["accounts, roles, sessions","upload checks, malware scan","source approval step","background worker, progress","production server, HTTPS","backup, retention"]),
 ("Later: research","grey",["adaptive context size","keyword plus vector search","reranking","layout-aware tables","digital signature checks"])]
