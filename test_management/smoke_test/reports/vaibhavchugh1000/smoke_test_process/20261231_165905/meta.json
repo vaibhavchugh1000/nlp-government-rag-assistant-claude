@@ -1,0 +1,60 @@
+{
+  "run_id": "20261231_165905",
+  "user": "vaibhavchugh1000",
+  "feature": "smoke_test_process",
+  "branch": "feature/smoke-test-process",
+  "commit": "9209ea5af7f784f30e4b96b055352f78e69839b0",
+  "dirty": false,
+  "started": "2026-12-31T16:59:05",
+  "verdict": "NO-GO",
+  "reason": "1 test(s) failed.",
+  "counts": {
+    "passed": 27,
+    "failed": 1,
+    "xfailed": 3,
+    "skipped": 0
+  },
+  "unit": {
+    "passed": 23,
+    "failed": 0,
+    "xfailed": 3,
+    "skipped": 0
+  },
+  "gui_tests": [
+    {
+      "name": "test_tc00_login_page_loads",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_wrong_password_shows_error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_tc01_admin_login_opens_dashboard_with_documents",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_user_login_opens_question_page",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "name": "test_tc05_tc06_question_gets_an_answer_with_sources",
+      "status": "failed",
+      "message": "AssertionError: /user/query returned HTTP 500; the page shows: 'Unable to process the query. Please check the server logs.'. Check the server log (for example the Gemini API key).\nassert 500 == 200"
+    }
+  ],
+  "failures": [
+    {
+      "name": "test_tc05_tc06_question_gets_an_answer_with_sources",
+      "status": "failed",
+      "message": "AssertionError: /user/query returned HTTP 500; the page shows: 'Unable to process the query. Please check the server logs.'. Check the server log (for example the Gemini API key).\nassert 500 == 200"
+    }
+  ],
+  "waiver": null,
+  "approved_by": null,
+  "report": null
+}
