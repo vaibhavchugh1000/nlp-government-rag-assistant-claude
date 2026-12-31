@@ -173,25 +173,26 @@ tab(["Gap","Evidence and effect","Fix"],[
 ["Weak matches are still used","The ten nearest chunks are always sent, however distant.","Set a distance limit from the logged data, and consider reranking"],
 ["Very small chunks","DOCX chunks average 85 characters because each paragraph stands alone. The chunker can also add a tail that only repeats the previous chunk: a 1000-character page gives chunks of 1000 and 150.","Merge short paragraphs, and stop once a chunk reaches the end of the text"],
 ["DOCX tables are ignored","The loader reads paragraphs only, so tabular content is lost without warning.","Read tables as well"],
-["Private data in logs and Git","Questions and answers are stored unencrypted with no expiry. \"feedback - Copy.db\", which holds 11 logged interactions, is tracked in Git.","Set a retention period; remove the copy and ignore *.db"],
+["Private data in logs and Git","Questions and answers are stored unencrypted with no expiry. Database files are now ignored by Git, but an earlier copy with 11 logged interactions remains in the Git history.","Set a retention period; decide whether to clean the history"],
 ["Development settings","debug=True, and page content is printed to the console.","Turn debug off outside development; use logging levels"]],[2.0,4.7,2.9])
 
 H("7. Module reference",1,True)
+P("app.py is in the project root. Other application modules are under src/, in the folder shown.")
 tab(["Module","Responsibility"],[
 ["app.py","Routes, upload checks, JSON responses, startup of the feedback database"],
-["admin_pipeline.py","Runs ingestion and decides processed, updated, skipped or empty"],
-["pdf_loader.py, page_classifier.py","Route each page and combine its text sources"],
-["ocr_processor.py, vision_processor.py","Tesseract OCR; Gemini image and page descriptions with retries"],
-["docx_loader.py, txt_loader.py","Paragraph records; whole-file record"],
-["cleaner.py, chunker.py","Tidy whitespace; cut text into overlapping chunks"],
-["ingestion_utils.py","Content hash and path-based document ID"],
-["embedding_model.py","Loads MiniLM once and encodes text in batches"],
-["vector_store.py","ChromaDB connection, metadata checks, upsert and prune"],
-["user_pipeline.py","Runs a query, maps citations and saves the interaction"],
-["language_detector.py, retriever.py","Detect query language; fetch the top ten chunks"],
-["prompt_builder.py, llm_engine.py","Build the prompt; call Gemini and parse its JSON"],
-["feedback_store.py","SQLite schema, save_interaction and save_feedback"],
-["get_directory_documents.py","Lists files for the admin page. It reads the folder, not ChromaDB, so unindexed files also appear"],
-["check_vectors.py, check_missing_embeddings.py, count_vectors.py, delete_document.py","Command-line maintenance tools"],
+["ingestion: admin_pipeline.py","Runs ingestion and decides processed, updated, skipped or empty"],
+["ingestion: readers/pdf_loader.py, digitization/page_classifier.py","Route each page and combine its text sources"],
+["ingestion/digitization: ocr_processor.py, vision_processor.py","Tesseract OCR; Gemini image and page descriptions with retries"],
+["ingestion/readers: docx_loader.py, txt_loader.py","Paragraph records; whole-file record"],
+["ingestion/preparation: cleaner.py, chunker.py","Tidy whitespace; cut text into overlapping chunks"],
+["ingestion/preparation: ingestion_utils.py","Content hash and path-based document ID"],
+["indexing: embedding_model.py","Loads MiniLM once and encodes text in batches"],
+["indexing: vector_store.py","ChromaDB connection, metadata checks, upsert and prune"],
+["generation: user_pipeline.py","Runs a query, maps citations and saves the interaction"],
+["retrieval: language_detector.py, retriever.py","Detect query language; fetch the top ten chunks"],
+["generation: prompt_builder.py, llm_engine.py","Build the prompt; call Gemini and parse its JSON"],
+["feedback: feedback_store.py","SQLite schema, save_interaction and save_feedback"],
+["ingestion/catalogue: get_directory_documents.py","Lists files for the admin page. It reads the folder, not ChromaDB, so unindexed files also appear"],
+["scripts/index_maintenance","Command-line maintenance tools"],
 ["archive/superseded_code","Backups and an older console client. caller.py expects a previous response format"]],[3.9,5.7])
 doc.save(OUT)

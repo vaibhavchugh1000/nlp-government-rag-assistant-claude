@@ -389,6 +389,9 @@ Display Answer + Source Information
 Many folders are still empty; each has a `README.md` saying what belongs there.
 `data/`, `vector_db/`, `feedback.db` and `.env` are local only and stay in the project root.
 
+For the full guide, including tests and where to put new files, see
+[docs/architecture/PROJECT_STRUCTURE.md](docs/architecture/PROJECT_STRUCTURE.md).
+
 Run scripts from the project root as modules, for example:
 
 ```bash
