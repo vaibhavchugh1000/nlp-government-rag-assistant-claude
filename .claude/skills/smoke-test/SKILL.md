@@ -1,34 +1,22 @@
 ---
 name: smoke-test
-description: Run the mandatory pre-merge smoke test on the current feature branch - starts the app, runs unit and GUI smoke tests with screenshots, restores feedback.db, and writes a Word evidence report under smoke_tests/reports/<user>/<feature>/. Use before opening or merging any feature pull request.
-argument-hint: "[feature name] [--waiver \"reason\" --approved-by \"name\"]"
+description: Run the pre-merge smoke test now on the current feature branch and save the result (no Word report unless "report" is given). Use only when the user types /smoke-test or has answered yes to running it; never start it on your own.
+argument-hint: "[report] [feature name]"
 ---
 
 <!--
-  /smoke-test                 -> run on the current branch, feature name taken from the branch
-  /smoke-test login fix       -> run with an explicit feature name
-  The rule itself is in CLAUDE.md and smoke_tests/SMOKE_TEST_PROCESS.md. This file tells Claude how to run it.
+  /smoke-test            run now, save the result, no report
+  /smoke-test report     run now and write the short Word report
+  The process is in test_management/smoke_test/SMOKE_TEST_PROCESS.md (no need to read it to run this).
 -->
 
-# Pre-merge smoke test
+Arguments: $ARGUMENTS
 
-Arguments from the user: $ARGUMENTS
-
-<!-- 1. Preconditions: one report must match one commit on a feature branch. -->
-1. Check the current branch. If it is `main`, stop and say smoke tests run on feature branches.
-2. Check `git status`. If code changes are uncommitted, ask the user whether to commit them first. Do not run with `--allow-dirty` unless the user asks.
-3. Make sure nothing else is serving port 5000 (for example a server Claude started earlier); stop only servers Claude started.
-
-<!-- 2. Run: the script does all the work and returns 0 = GO, 1 = NO-GO, 2 = could not run. -->
-4. Run from the project folder with the project environment:
-   `.venv/Scripts/python.exe tools/smoke_run.py` plus `--feature "<name>"` if the user gave a feature name.
-   It can take a few minutes (model loading, Gemini calls). Use a long timeout.
-   Add `--waiver "<reason>" --approved-by "<name>"` only when the user has given both in this conversation. Never make up or approve a waiver yourself.
-
-<!-- 3. Check the evidence by eye before reporting. -->
-5. Open two or three screenshots from the run's `evidence/screenshots/` folder (including any `failure` screenshot) and confirm they show what the report claims.
-
-<!-- 4. Report and hand over. -->
-6. Tell the user: verdict, counts (passed, failed, known bugs, skipped), the cause of any failure in plain words, and the report path.
-7. Ask before committing. Commit only the new `smoke_tests/reports/...` run folder and `smoke_tests/reports/index.csv`, with the message `test(smoke): <feature> <verdict> <run id>`.
-8. NO-GO: do not open or merge a pull request. Offer to fix the cause, or explain the waiver option.
+1. Run from the project folder, with a long timeout:
+   `.venv/Scripts/python.exe tools/smoke_run.py`
+   Add `--report` only if the arguments contain "report" or the user chose the report. Any other words are the feature name: `--feature "<name>"`.
+2. If it says it could not run (on main, or uncommitted code), say so and ask what to do. Do not use `--allow-dirty` unless asked.
+3. Reply with the verdict line, the cause of each failure in plain words, and the saved path. Keep it short.
+   To save tokens, do not read pytest.log or server.log or open screenshots unless a failure cannot be explained from the output, or the user asks.
+4. Add `--waiver`/`--approved-by` only with a reason and approver the user gave. Never invent one.
+5. Ask before committing the result folder, unless the user already asked to prepare the merge. Commit only the new run folder and `reports/index.csv`: `test(smoke): <feature> <verdict> <run id>`.

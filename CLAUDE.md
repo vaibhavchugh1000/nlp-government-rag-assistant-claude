@@ -1,15 +1,15 @@
 # Project rules
 
-## Pre-merge smoke test (mandatory)
-- The process is common to everyone: `smoke_tests/SMOKE_TEST_PROCESS.md`. Only reports are per user and feature.
-- Before opening or merging a pull request for a feature branch, run `/smoke-test`
-  (it calls `python tools/smoke_run.py`) on the branch's latest commit, and commit the
-  resulting `smoke_tests/reports/<user>/<feature>/<run>/` folder to the branch.
-- Merge only with verdict GO, or GO WITH WAIVER where the user has explicitly approved the
-  waiver text and approver. Never invent a waiver or approve one on the user's behalf.
-- If code changes after a run, run it again. Documentation-only changes (`docs/...` branches,
-  or only .md/.docx files) are exempt.
-- The GitHub check "Smoke test evidence" enforces this on every pull request.
+## Smoke test before merging: ask first
+- Process: `test_management/smoke_test/SMOKE_TEST_PROCESS.md`.
+- Before opening or merging a pull request for a feature branch, run
+  `python tools/smoke_run.py --suggest`, then ask the user with AskUserQuestion, **also in auto mode**:
+  Run + report / Run only / Skip, with the suggested choice first and its one-line reason.
+  Never run the smoke test or create a report without that answer (or the user typing `/smoke-test`).
+- Run via `/smoke-test` (`report` for the Word report), then commit the result folder to the branch.
+- Merge only with GO, or GO WITH WAIVER where the user gave the reason and approver. If the user chose Skip
+  although Run was suggested, say the GitHub check will show a red cross and let the user decide about merging.
+- If code changes after a run, the result is out of date: ask again.
 
 ## Working rules
 - Work on a branch, never commit directly to main; merge through a pull request.

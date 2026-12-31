@@ -22,6 +22,7 @@ data/documents/
 *.db
 
 # Smoke test working files (screenshots are embedded in the committed report)
-smoke_tests/**/evidence/
-smoke_tests/**/server.log
-smoke_tests/**/feedback_backup.db
+test_management/**/evidence/
+test_management/**/*.log
+test_management/**/results_*.xml
+test_management/**/feedback_backup.db

@@ -1,8 +1,8 @@
-"""Pre-merge gate: does this branch have a passing smoke test report for its latest code commit?
+"""Pre-merge gate: does this branch have a passing smoke result for its latest code commit?
 
-Run by GitHub Actions on every pull request (.github/workflows/smoke-evidence.yml), and can be
-run locally:  python tools/check_smoke_evidence.py --branch <branch> --base origin/main
-Exit code 0 = OK to merge, 1 = report missing, out of date or NO-GO.
+Run by GitHub Actions on every pull request (.github/workflows/smoke-evidence.yml), and locally:
+    python tools/check_smoke_evidence.py --branch <branch> --base origin/main
+Exit code 0 = OK, 1 = result missing, out of date or NO-GO. A Word report is not required.
 """
 import argparse
 import json
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from smoke_common import REPORTS_DIR, feature_from_branch, git, is_doc_only, last_code_commit  # noqa: E402
+from smoke_common import REPORTS_DIR, feature_from_branch, git, last_code_commit, suggest  # noqa: E402
 
 
 def main():
@@ -21,8 +21,9 @@ def main():
     a = ap.parse_args()
 
     changed = [f for f in git("diff", "--name-only", f"{a.base}...{a.head}").splitlines() if f]
-    if is_doc_only(a.branch, changed):
-        print("OK: documentation-only change; no smoke test needed.")
+    advice, why = suggest(changed)
+    if advice == "SKIP":
+        print(f"OK: no smoke test needed ({why}).")
         return 0
 
     commit = last_code_commit(a.head)
@@ -42,8 +43,8 @@ def main():
             return 0
         print(f"FAIL: latest run for this commit is {meta.get('verdict')} ({path.parent.as_posix()}).")
         return 1
-    print("FAIL: no smoke test report for the latest code commit. Run /smoke-test (or "
-          "python tools/smoke_run.py) on this branch and commit the smoke_tests folder.")
+    print("FAIL: no smoke test result for the latest code commit. Run /smoke-test (or "
+          "python tools/smoke_run.py) on this branch and commit the new result folder.")
     return 1
 
 
