@@ -20,3 +20,8 @@ data/documents/
 
 # Runtime databases (questions, answers and feedback)
 *.db
+
+# Smoke test working files (screenshots are embedded in the committed report)
+smoke_tests/**/evidence/
+smoke_tests/**/server.log
+smoke_tests/**/feedback_backup.db
