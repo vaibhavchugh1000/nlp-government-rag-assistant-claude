@@ -1,29 +1,33 @@
-# Automated tests
+# Tests
 
-| Folder | Kind of test | What it checks | Needs |
-|---|---|---|---|
-| `unit/` | Unit tests | One function at a time: chunker, cleaner, page classifier, IDs, feedback rules | Nothing; uses temporary files only |
-| `e2e/` | GUI smoke tests (end-to-end) | The main screens work in a real browser: login, admin page, user page, asking a question | The server running (`python app.py`) and Playwright |
+| Type | Checks | Tests | Test cases | Results |
+|---|---|---|---|---|
+| unit | one function or class on its own | `tests/unit/` | `docs/testing/test_cases/unit/` | `reports/unit/` |
+| integration | modules working together, for example ingestion with the vector store | `tests/integration/` | `docs/testing/test_cases/integration/` | `reports/integration/` |
+| system | the whole application against its requirements | `tests/system/` | `docs/testing/test_cases/system/` | `reports/system/` |
+| acceptance | user acceptance (UAT): does it meet what users asked for | `tests/acceptance/` | `docs/testing/test_cases/acceptance/` | `reports/acceptance/` |
+| smoke | a short check that the main paths work at all | `tests/smoke/` | `docs/testing/test_cases/smoke/` | `reports/smoke/` |
+| sanity | a narrow check of one fix or change | `tests/sanity/` | `docs/testing/test_cases/sanity/` | `reports/sanity/` |
+| regression | checks that fixed bugs and working features stay that way | `tests/regression/` | `docs/testing/test_cases/regression/` | `reports/regression/` |
+| e2e | complete user journeys through the browser | `tests/e2e/` | `docs/testing/test_cases/e2e/` | `reports/e2e/` |
+| api | requests and responses of each web route | `tests/api/` | `docs/testing/test_cases/api/` | `reports/api/` |
+| performance | speed and behaviour under load | `tests/performance/` | `docs/testing/test_cases/performance/` | `reports/performance/` |
+| security | sign-in, access control, unsafe input and uploads | `tests/security/` | `docs/testing/test_cases/security/` | `reports/security/` |
+| compatibility | browsers, operating systems and file formats | `tests/compatibility/` | `docs/testing/test_cases/compatibility/` | `reports/compatibility/` |
+| usability | how easy the screens are to use | `tests/usability/` | `docs/testing/test_cases/usability/` | `reports/usability/` |
+| accessibility | keyboard, screen reader and contrast checks | `tests/accessibility/` | `docs/testing/test_cases/accessibility/` | `reports/accessibility/` |
 
-A **smoke test** is a short check that the most important paths work at all, run before deeper testing or a demo.
-Together these tests form the start of the **regression suite**: run them after every change to catch anything that broke.
+Today only `unit/` and `smoke/` contain tests. Shared sample data goes in `fixtures/`.
 
-Test names include the IDs used in section 10.5 of `Architecture_Overview.docx`, for example `test_ut02_...`.
+## Running
 
-## Run
+Install the testing tools once: `pip install -r requirements-dev.txt`
 
+```bash
+pytest tests/unit          # unit tests, a few seconds
+pytest -m e2e tests/smoke  # browser tests; start the server first with: python app.py
 ```
-pip install -r requirements-dev.txt
-pytest tests/unit              # unit tests, a few seconds
-pytest -m e2e                  # GUI smoke tests; start the server first
-set HEADED=1 && pytest -m e2e  # watch the browser (Windows cmd); PowerShell: $env:HEADED=1; pytest -m e2e
-```
 
-## Reading the results
-
-- **passed**: works as expected.
-- **xfailed**: a known bug, documented in the architecture document. The test describes the correct behaviour and is expected to fail until the bug is fixed. When it is fixed, pytest reports **XPASS(strict)** as a failure, as a reminder to remove the `xfail` marker.
-- **skipped**: the server is not running, so the GUI tests did not run.
-- **failed**: something is broken.
-
-The unit tests never touch `feedback.db`, `vector_db` or `data/documents`. The question smoke test adds one interaction to `feedback.db`, as normal use would.
+The full pre-merge run is described in `docs/testing/SMOKE_TEST_PROCESS.md`.
+Unit tests use temporary files only. The smoke question test adds one interaction to `feedback.db`.
+A test marked xfail is a known bug.

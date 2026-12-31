@@ -1,5 +1,0 @@
-run_id,date,user,feature,branch,commit,verdict,passed,failed,xfailed,skipped,report
-20261231_162820,2026-12-31,vaibhavchugh1000,smoke_test_process,feature/smoke-test-process,2ba46215,NO-GO,27,1,3,0,test_management/smoke_test/reports/vaibhavchugh1000/smoke_test_process/20261231_162820/Smoke_Test_Report_smoke_test_process_20261231_162820.docx
-20261231_163559,2026-12-31,vaibhavchugh1000,smoke_test_process,feature/smoke-test-process,54d77210,NO-GO,27,1,3,0,test_management/smoke_test/reports/vaibhavchugh1000/smoke_test_process/20261231_163559/Smoke_Test_Report_smoke_test_process_20261231_163559.docx
-20261231_165905,2026-12-31,vaibhavchugh1000,smoke_test_process,feature/smoke-test-process,9209ea5a,NO-GO,27,1,3,0,
-20261231_170040,2026-12-31,vaibhavchugh1000,smoke_test_process,feature/smoke-test-process,9209ea5a,NO-GO,27,1,3,0,test_management/smoke_test/reports/vaibhavchugh1000/smoke_test_process/20261231_170040/Smoke_Test_Report_smoke_test_process_20261231_170040.docx

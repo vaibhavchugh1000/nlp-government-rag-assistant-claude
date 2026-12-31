@@ -371,56 +371,30 @@ Display Answer + Source Information
 ## 📁 Project Structure
 
 ```text
-Multimodal-AI-Government-Document-Retrieval/
-│
-├── app.py
-├── admin_pipeline.py
-├── user_pipeline.py
-│
-├── pdf_loader.py
-├── docx_loader.py
-├── txt_loader.py
-│
-├── ocr_processor.py
-├── vision_processor.py
-├── page_classifier.py
-│
-├── cleaner.py
-├── chunker.py
-├── ingestion_utils.py
-│
-├── embedding_model.py
-├── vector_store.py
-├── retriever.py
-│
-├── language_detector.py
-├── prompt_builder.py
-├── llm_engine.py
-│
-├── feedback_store.py
-├── source_checker.py
-│
-├── get_directory_documents.py
-│
-├── gui/
-│   ├── admin.html
-│   └── user.html
-│
-├── test/
-│   ├── test_ocr_processor.py
-│   ├── test_pdf_loader.py
-│   ├── test_retriever.py
-│   ├── test_vision.py
-│   └── ...
-│
-├── project_documents/
-│
-├── requirements.txt
-├── BASELINE.md
-└── SCALABILITY_PHASE1.md
+├── app.py          Web application entry point
+├── src/            Application code: ingestion, indexing, retrieval, generation, api, agents, tools, ...
+├── config/         Settings per environment
+├── tests/          One folder per type of test
+├── evals/          Quality evaluation of retrieval and answers
+├── reports/        Results of test and evaluation runs
+├── scripts/        Maintenance, setup and smoke test commands
+├── deployment/     Containers, pipelines and infrastructure
+├── docs/           All documentation (see docs/README.md)
+├── notebooks/      Experiments
+├── assets/         Images and templates
+├── logs/           Runtime logs (not committed)
+└── archive/        Superseded code and notes
 ```
 
-The current repository contains dedicated OCR, vision, retrieval, vector-store, feedback, and testing components.
+Many folders are still empty; each has a `README.md` saying what belongs there.
+`data/`, `vector_db/`, `feedback.db` and `.env` are local only and stay in the project root.
+
+Run scripts from the project root as modules, for example:
+
+```bash
+python -m scripts.index_maintenance.inspection.count_vectors
+python -m scripts.manual_checks.enquiry.test_retriever
+```
 
 ---
 
@@ -540,18 +514,16 @@ The repository includes tests for important components of the system, including:
 - ChromaDB/vector storage
 - Admin document processing
 
-Tests can be run using Python's testing framework.
-
-Example:
+Automated tests run with pytest (`pip install -r requirements-dev.txt` once):
 
 ```bash
-python -m unittest discover
+pytest tests/unit
 ```
 
-Individual tests can also be executed directly, for example:
+The scripts in `scripts/manual_checks/` print results for a person to read. Run one like this:
 
 ```bash
-python test_ocr_processor.py
+python -m scripts.manual_checks.digitization.test_ocr_processor
 ```
 
 ---
@@ -590,7 +562,7 @@ The scalability design also considers:
 See:
 
 ```text
-SCALABILITY_PHASE1.md
+docs/engineering_notes/SCALABILITY_PHASE1.md
 ```
 
 for additional implementation details.
