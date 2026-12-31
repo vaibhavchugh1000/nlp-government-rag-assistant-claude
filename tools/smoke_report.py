@@ -179,8 +179,8 @@ def build(run_dir, meta, out_path):
         shots = ", ".join(str(i + 1) for i, s in enumerate(steps) if s["test"] == c["name"])
         rows.append([c["name"].replace("test_", "", 1), expected.get(c["name"], ""), c["status"],
                      c["message"][:300] or "As expected", shots or "-"])
-    table(doc, ["Test", "Expected result", "Status", "Actual result", "Screenshots"], rows or [["-", "Not run", "skipped", "", ""]],
-          [1.5, 2.2, 0.7, 1.8, 0.7], status_col=2)
+    table(doc, ["Test", "Expected result", "Status", "Actual result", "Shots"], rows or [["-", "Not run", "skipped", "", ""]],
+          [1.6, 2.1, 0.7, 1.8, 0.6], status_col=2)
 
     doc.add_heading("4. Unit tests", 1)
     table(doc, ["Test", "File", "Status", "Note"],
