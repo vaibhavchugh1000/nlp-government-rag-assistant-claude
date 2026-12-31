@@ -1,0 +1,22 @@
+# Pre-merge gate: every pull request to main must contain a GO (or GO WITH WAIVER)
+# smoke test report for its latest code commit. The app itself is not run here,
+# because GitHub's servers have no Gemini key and no project data.
+name: Smoke test evidence
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for a smoke test report
+        run: python tools/check_smoke_evidence.py --branch "${{ github.head_ref }}" --base "origin/${{ github.base_ref }}"

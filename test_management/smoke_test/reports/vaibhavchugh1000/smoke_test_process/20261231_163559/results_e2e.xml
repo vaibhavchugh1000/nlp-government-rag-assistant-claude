@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="9.001" timestamp="2026-12-31T16:36:57.740789+05:30" hostname="local"><testcase classname="tests.e2e.test_gui_smoke" name="test_tc00_login_page_loads" time="2.556" /><testcase classname="tests.e2e.test_gui_smoke" name="test_wrong_password_shows_error" time="0.670" /><testcase classname="tests.e2e.test_gui_smoke" name="test_tc01_admin_login_opens_dashboard_with_documents" time="1.132" /><testcase classname="tests.e2e.test_gui_smoke" name="test_user_login_opens_question_page" time="0.876" /><testcase classname="tests.e2e.test_gui_smoke" name="test_tc05_tc06_question_gets_an_answer_with_sources" time="3.520"><failure message="AssertionError: /user/query returned HTTP 500; the page shows: 'Unable to process the query. Please check the server logs.'. Check the server log (for example the Gemini API key).&#10;assert 500 == 200">page = &lt;Page url='http://127.0.0.1:5000/user'&gt;
+snap = &lt;function snap.&lt;locals&gt;.take at 0x000001C7B3A1AFC0&gt;
+
+    def test_tc05_tc06_question_gets_an_answer_with_sources(page, snap):
+        """A PM-KISAN question returns HTTP 200, an answer with at least one source, and enables feedback."""
+        login(page, "user", "user")
+        page.wait_for_url(APP_URL + "/user")
+        page.fill("#query", "How much money does a farmer family get each year under PM-KISAN?")
+        snap(page, "question_typed", "Question typed before asking")
+        with page.expect_response(lambda r: r.url.endswith("/user/query"), timeout=180_000) as response:
+            page.click("#askButton")
+        status = response.value.status
+        page.wait_for_timeout(1000)
+        snap(page, "answer", f"Page after asking (HTTP {status})")
+&gt;       assert status == 200, (f"/user/query returned HTTP {status}; the page shows: "
+                               f"{page.inner_text('#message')!r}. Check the server log (for example the Gemini API key).")
+E       AssertionError: /user/query returned HTTP 500; the page shows: 'Unable to process the query. Please check the server logs.'. Check the server log (for example the Gemini API key).
+E       assert 500 == 200
+
+tests\e2e\test_gui_smoke.py:118: AssertionError</failure></testcase></testsuite></testsuites>
