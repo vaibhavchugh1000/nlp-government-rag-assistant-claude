@@ -17,5 +17,3 @@
 | Plans, meetings, risks, status | `project_management/` |
 | Engineering notes | `engineering_notes/` |
 | College submissions | `academic_submissions/` |
-
-For the layout of the whole project, see [architecture/PROJECT_STRUCTURE.md](architecture/PROJECT_STRUCTURE.md).

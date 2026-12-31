@@ -1,4 +1,4 @@
-# Main document builder (v0.4). Usage: python arc2.py <diagram folder> <output.docx>. Adds target design, test design and document control on top of arc.py.
+# Main document builder (v0.3). Usage: python arc2.py <diagram folder> <output.docx>. Adds target design, test design and document control on top of arc.py.
 import os,re,sys
 HERE=os.path.dirname(os.path.abspath(__file__))
 src=open(os.path.join(HERE,"arc.py"),encoding="utf-8").read()
@@ -18,12 +18,12 @@ rep("""fld(p,'TOC \\\\o "1-1" \\\\h \\\\z \\\\u')""","""fld(p,'TOC \\\\o "1-2" \
 # ---------------------------------------------------------------- front matter
 rep('''P("Structure: arc42, with C4 diagrams for context, containers and components. Status: draft for approval, 31 December 2026. It describes the code as it stands, checked against the source and a read-only look at the local databases. The application was not run end to end for this document.")
 P("Two labels mark what the team still has to supply. \\"To confirm\\" means the choice is in the code but no written reason was found. \\"Not yet defined\\" means no target exists in the project reports.")''',
-'''P("Structure: arc42, with C4 diagrams for context, containers and components. Version 0.4, draft for approval, 31 December 2026. Document control, owner and revision history follow on the next page.")
-P("This is a living document. Each section first describes the system as it is built, then the target design: what still has to be built, and how. The current state was checked against the source code, a read-only look at the local databases, isolated test runs on copies of the code and data, and the automated unit and smoke tests (section 10). In the latest smoke run the browser tests passed except the question test: Gemini refused access, so no answer was produced end to end.")
+'''P("Structure: arc42, with C4 diagrams for context, containers and components. Version 0.3, draft for approval, 31 December 2026. Document control, owner and revision history follow on the next page.")
+P("This is a living document. Each section first describes the system as it is built, then the target design: what still has to be built, and how. The current state was checked against the source code, a read-only look at the local databases, and isolated test runs on copies of the code and data (section 10). The full application was not run end to end against Gemini.")
 H("Document control",1,True)
 P("This section says who owns the document, how versions are numbered and stored, and what changed in each version. Fields in square brackets are for the team to fill in.")
 H("Document information",2)
-tab(["Field","Value"],[["Title","Architecture Document"],["System","Multimodal AI Framework for OCR-Based Digitization and Intelligent Retrieval of Government Documents"],["Document ID","ARCH-01"],["Current version","0.4, draft for approval"],["Template","arc42 with C4 diagrams"],["Stored at","Git repository nlp-government-rag-assistant-claude: docs/architecture"],["Describes code at","Branch main, commit caba2da"],["Owner","[name of the team member responsible]"],["Approver","[project supervisor]"],["Audience","Development team, supervisor, examiners"],["Classification","Internal academic document. Contains no passwords or keys"]],[2.2,7.4])
+tab(["Field","Value"],[["Title","Architecture Document"],["System","Multimodal AI Framework for OCR-Based Digitization and Intelligent Retrieval of Government Documents"],["Document ID","ARCH-01"],["Current version","0.3, draft for approval"],["Template","arc42 with C4 diagrams"],["Stored at","Git repository nlp-government-rag-assistant-claude: docs/architecture"],["Describes code at","Branch main, commit 8b14b02"],["Owner","[name of the team member responsible]"],["Approver","[project supervisor]"],["Audience","Development team, supervisor, examiners"],["Classification","Internal academic document. Contains no passwords or keys"]],[2.2,7.4])
 H("Roles and ownership",2)
 tab(["Role","Responsibility","Name"],[["Document owner","Keeps the document current, merges section updates, raises the version number, asks for approval","[name]"],["Section owner","Updates their sections when their code changes (see the table below)","[names]"],["Reviewer","Checks each new version against the code before approval; must not be the author of the change","[name]"],["Approver","Accepts a version as the baseline for a phase review","[supervisor]"]],[2.0,5.8,1.8])
 tab(["Sections","Topic","Suggested owner"],[["1, 2, 10.1, 11","Goals, constraints, quality targets, risks","Document owner"],["3, 5, 6.1, 6.4, 7","Interface, ingestion, deployment","[member working on ingestion and Flask]"],["6.2, 6.3, 6.5, 6.6, 8.4","Questions, follow-ups, feedback, language","[member working on retrieval and generation]"],["8.2, 8.3, 8.8","Data models","[member working on storage]"],["10.2 to 10.8","Test design and evaluation results","[test owner]"],["9","Decisions","Whole team"]],[2.2,4.0,3.4])
@@ -32,21 +32,20 @@ tab(["Rule","Detail"],[
 ["Numbering","0.x: drafts before first approval. 1.0: approved for the phase review. 1.1, 1.2: corrections and updates that keep the design. 2.0: a change to the architecture itself, such as a new store, service or framework"],
 ["Where it lives","In the same Git repository as the code, so a design change and its code change are reviewed in the same pull request"],
 ["Branches","Changes are made on a branch and merged into main by pull request; the reviewer approves the pull request"],
-["Commit messages","docs(arch): vX.Y short description"],
+["Commit messages","docs(arch): v0.4 short description"],
 ["Approved versions","Tagged in Git, for example arch-v1.0, and exported to PDF with the version in the file name"],
-["Diagrams","Regenerated by the scripts in docs/architecture/build_tools, not edited by hand"],
+["Diagrams","Regenerated from their source script, not edited by hand; the script should be kept in the repository with the document"],
 ["History","Every version gets a row in the revision history; rows are never deleted. Replaced decisions stay in section 9 and are marked as replaced"],
 ["Source of truth","Where the document and the code disagree, the code is correct and the document is updated in the next version"]],[2.2,7.4])
 H("Revision history",2)
 tab(["Version","Date","Author","Changes","Sections","Reviewed or approved by"],[
 ["0.1","31 Dec 2026","[name]","Architecture overview of the code as built: layers, ingestion, query, feedback, known gaps","All","Not reviewed"],
 ["0.2","31 Dec 2026","[name]","Restructured to arc42 with C4 levels 1 to 3; feedback design, database design, decisions, quality scenarios, glossary added","All","Not reviewed"],
-["0.3","31 Dec 2026","[name]","Living-document structure; document control; target design added to every section; test design, test cases and first results; evaluation pilot; risk assessment and roadmap; 8 new diagrams","Document control, 1.4, 3.3, 4.2, 5.4, 5.5, 6.4 to 6.7, 7.3, 8.4 to 8.11, 9.1, 9.2, 10, 11, 12","Pending"],
-["0.4","31 Dec 2026","[name]","Code moved to a standard folder layout; unit tests, smoke test and merge check now built; test results, decisions, gaps, risks and roadmap updated; Gemini access failure recorded","Document control, 1.1, 2.1, 4.2, 5.3, 5.5, 5.6, 7.1, 7.2, 8.10, 8.11, 9, 9.1, 10, 11, 12","Pending"]],[0.8,1.1,0.9,3.6,1.9,1.3])
+["0.3","31 Dec 2026","[name]","Living-document structure; document control; target design added to every section; test design, test cases and first results; evaluation pilot; risk assessment and roadmap; 8 new diagrams","Document control, 1.4, 3.3, 4.2, 5.4, 5.5, 6.4 to 6.7, 7.3, 8.4 to 8.11, 9.1, 9.2, 10, 11, 12","Pending"]],[0.8,1.1,0.9,3.6,1.9,1.3])
 H("Approval",2)
 tab(["Role","Name","Decision","Date","Signature"],[["Document owner","","","",""],["Reviewer","","","",""],["Approver","","","",""]],[2.0,2.4,1.8,1.4,2.0])
 H("Keeping it current",2)
-tab(["When this happens","Update"],[["A route, request or response changes","3.2, 3.3 and the API tests in 10.5"],["A table, column or metadata field changes","8.2, 8.3, 8.8 and the migration number"],["A model, chunk size, top-k or other setting changes","4.1, 8.7, and a new evaluation run against the baseline (10.6)"],["A decision is made or reversed","Section 9: add a row, never delete one; mark replaced rows"],["A planned item is built","Move it from target to current in its section and in 1.1"],["A folder is added, moved or filled","5.3, 5.6 and 8.11"],["A test, smoke rule or merge check changes","8.11 and 10.8"],["A test result changes","Result today column in 10.5, and 10.1 if a measure moves"],["Before each review or submission","Revision history, section 10 results, section 11 risks; then ask for approval"]],[4.0,5.6])
+tab(["When this happens","Update"],[["A route, request or response changes","3.2, 3.3 and the API tests in 10.5"],["A table, column or metadata field changes","8.2, 8.3, 8.8 and the migration number"],["A model, chunk size, top-k or other setting changes","4.1, 8.7, and a new evaluation run against the baseline (10.6)"],["A decision is made or reversed","Section 9: add a row, never delete one; mark replaced rows"],["A planned item is built","Move it from target to current in its section and in 1.1"],["A test result changes","Result today column in 10.5, and 10.1 if a measure moves"],["Before each review or submission","Revision history, section 10 results, section 11 risks; then ask for approval"]],[4.0,5.6])
 H("Status labels used in tables",2)
 tab(["Label","Meaning"],[["Built","In the code and checked"],["Partly built","In the code, with a known gap"],["Planned","Promised in a project report, not in the code"],["Proposed","Suggested by this document; the team decides"],["To confirm","In the code, but no written reason was found"],["Out of scope","Excluded by the project reports"]],[1.6,8.0])
 ''')
@@ -91,7 +90,7 @@ tab(["Route","Change","Who"],[
 ins('H("5. Building block view",1,True)','''H("4.2 From current to target",2,True)
 P("The strategy does not change: retrieval first, then generation from evidence. The target closes three kinds of gap in a fixed order, because each later step needs the one before it.")
 tab(["Order","Gap","Approach"],[
-["1","Nothing is measured, so no change can be shown to help","Unit and smoke tests exist. Add API and integration tests and a golden question set; judge every later change against the baseline"],
+["1","Nothing is measured, so no change can be shown to help","Automated tests and a golden question set first; every later change is judged against the baseline"],
 ["2","Retrieval reads only part of each chunk","Cut chunks by tokens to fit the embedding model; store relative paths; re-index once"],
 ["3","Promised features are missing","Session context for follow-ups, Indian-language OCR, document replace and delete, feedback review"],
 ["4","Not safe beyond one developer's laptop","Accounts and roles, upload checks, background ingestion worker, production server"]],[0.8,3.6,5.2])
@@ -104,31 +103,17 @@ P("Proposed. Boxes marked NEW do not exist today.")
 fig("12_target_containers","Target containers (proposed)",9.2)
 H("5.5 Target components",2,True)
 tab(["Component","Responsibility","Status"],[
-["config.py","All settings in one place: paths from the project folder, models, chunk size, top-k, distance limit, size limit","Proposed; src/config.py is an empty placeholder"],
-["auth/","Users, password hashes, session check, role decorator for routes","Proposed"],
-["memory/session_context.py","Last five turns per session in memory, expiry, clear","Planned (FR-11)"],
-["retrieval/query_rewriter.py","Turn a follow-up into a full question using the turns","Planned (FR-11)"],
-["guardrails/upload_guard.py","Size limit, file signature check, malware scan, temporary folder","Planned (report 12.5)"],
-["ingestion/ingestion_worker.py","Takes one queued job at a time and records its state","Proposed"],
-["guardrails/response_validator.py","Checks the answer shape and evidence IDs; one retry","Proposed"],
-["database/document_registry.py","documents and ingestion_jobs tables; replace, delete, retry","Proposed"],
-["feedback/feedback_review.py","Lists not-helpful answers; stores cause and action","Planned (report 12.3)"],
-["evals/ (not deployed)","Golden set, retrieval and answer runs, scoring, baseline comparison","Planned (report 10.11)"]],[2.6,5.4,1.6])
+["config.py","All settings in one place: paths from the project folder, models, chunk size, top-k, distance limit, size limit","Proposed"],
+["auth.py","Users, password hashes, session check, role decorator for routes","Proposed"],
+["session_context.py","Last five turns per session in memory, expiry, clear","Planned (FR-11)"],
+["query_rewriter.py","Turn a follow-up into a full question using the turns","Planned (FR-11)"],
+["upload_guard.py","Size limit, file signature check, malware scan, temporary folder","Planned (report 12.5)"],
+["ingestion_worker.py","Takes one queued job at a time and records its state","Proposed"],
+["response_validator.py","Checks the answer shape and evidence IDs; one retry","Proposed"],
+["document_registry.py","documents and ingestion_jobs tables; replace, delete, retry","Proposed"],
+["feedback_review.py","Lists not-helpful answers; stores cause and action","Planned (report 12.3)"],
+["evaluation/ (not deployed)","Golden set, retrieval and answer runs, scoring, baseline comparison","Planned (report 10.11)"]],[2.6,5.4,1.6])
 P("Existing modules stay, with these changes: chunker.py counts tokens instead of characters; docx_loader.py reads tables; ocr_processor.py passes a language; llm_engine.py asks Gemini for JSON output; retriever.py drops chunks beyond a distance limit.")
-H("5.6 Code layout",2,True)
-P("Since version 0.4 the folders follow the stages of the pipeline. Many are placeholders: a folder holding only a README.md contains no code, tests or documents yet.")
-tab(["Folder","Holds","State"],[
-["app.py","Web application entry point and routes","Built"],
-["src/ingestion, indexing, retrieval, generation, feedback, api","Application code and web pages","Built"],
-["src/agents, tools, prompts, memory, guardrails, auth, database, models, monitoring, common","Places for later components","Empty"],
-["tests/","One folder per type of test","Only unit and smoke have tests"],
-["evals/","Scoring of retrieval and answers","Empty"],
-["reports/","Results of test runs","Only smoke has results"],
-["scripts/","Index maintenance, manual checks, smoke test commands","Built; setup, deployment and data scripts empty"],
-["docs/","All documents, including this one","Architecture, testing process, engineering notes, submissions; other folders empty"],
-["config/, deployment/, notebooks/, assets/, logs/","Settings per environment, deployment files, experiments, pictures, log files","Empty"],
-["archive/","Superseded code and notes","Kept for reference; not runnable"]],[4.0,3.4,2.2])
-P("data/, vector_db/, feedback.db and .env stay in the project root and are not committed.")
 ''')
 
 # ---------------------------------------------------------------- 6
@@ -196,11 +181,12 @@ P("ChromaDB target: document_path becomes a path relative to the data folder; do
 H("8.9 Monitoring",2)
 P("Proposed. A weekly query on interactions gives: questions per day, share with outcome error or not_found, median and slowest 5% total time, share rated not helpful. These are the same numbers section 10 sets targets for, so the live system and the benchmark are judged the same way.")
 H("8.10 Privacy and retention",2)
-P("Proposed. Questions can contain personal details. Keep interactions for a period the team sets (for example 90 days), then delete them or remove question and answer text while keeping scores. Database files are ignored by Git, and the copy that was tracked has been removed from tracking. Cross-session memory stays out of scope.")
+P("Proposed. Questions can contain personal details. Keep interactions for a period the team sets (for example 90 days), then delete them or remove question and answer text while keeping scores. Never commit database files; remove the tracked \\"feedback - Copy.db\\" (section 11). Cross-session memory stays out of scope.")
 H("8.11 Testing conventions",2)
-P("Built: pytest, configured in pytest.ini to collect tests/. Unit tests are in tests/unit and browser tests in tests/smoke. A known bug is marked as an expected failure (xfail), so it stays visible without failing the run. The older print scripts, which have no pass or fail checks, are in scripts/manual_checks.")
-code("tests/unit/ingestion/      chunker, cleaner, page classifier, document IDs\\ntests/unit/feedback/       saving interactions and ratings\\ntests/smoke/               sign-in, admin page, user page, one question\\nscripts/smoke/             run, report and merge check\\nreports/smoke/             one folder per run, and index.csv\\ndocs/testing/              smoke test process and test cases\\ntests/integration, api, security, ...   empty, ready for the tests in 10.5\\nevals/                     empty, for the golden set and scoring")
-P("Rules: unit tests use temporary files and never touch the real databases. The smoke run uses the real index and model, and backs up and restores feedback.db. Tests do not upload documents to the real index. Target for API and integration tests: temporary stores and a fake Gemini. Every bug fixed gets a test first.")''')
+P("Current: the test_*.py files run a component and print the result for a person to read. They have no pass or fail checks, so python -m unittest discover, suggested in the README, finds nothing to run. SCALABILITY_PHASE1.md mentions tests/test_scalability_phase1.py, which is not in the repository.")
+P("Target: pytest, with the test design in section 10. Proposed layout:")
+code("tests/\\n  unit/            chunker, classifier, cleaner, ids, feedback rules, prompt, validator\\n  integration/     upload -> chunks -> vectors -> answer, on temporary folders\\n  api/             Flask test client: status codes, roles, uploads\\n  fixtures/        small PDF, scanned PDF, DOCX with a table, Hindi TXT, fake Gemini replies\\n  conftest.py      temporary ChromaDB and SQLite per test; Gemini replaced by a fake\\nevaluation/\\n  golden_set.jsonl  questions with expected document, page, passage and answer\\n  run_retrieval.py, run_answers.py, score.py, baselines/")
+P("Rules: tests never touch vector_db, data/documents or feedback.db; they never call Gemini, except the answer-quality run, which is started by hand and saves the replies; every bug fixed gets a test first.")''')
 
 # ---------------------------------------------------------------- 9
 ins('H("10. Quality requirements",1,True)','''H("9.1 Proposed decisions",2,True)
@@ -211,7 +197,7 @@ tab(["Decision","Reason","Trade-off","Alternatives"],[
 ["14. Distance limit before generation","Weak matches stop producing confident answers","Limit must be tuned on the golden set","Always send 10; reranker"],
 ["15. Session context without LangChain","Five turns need little code and no new dependency","Reports name LangChain and LangGraph","LangGraph state graph"],
 ["16. Background ingestion worker","Uploads return at once and can be retried","A second process to run","Keep in the request"],
-["17. pytest with Gemini faked (pytest adopted; faking not built)","Fast, free, repeatable tests","Fakes can drift from the real API","Record real replies"],
+["17. pytest with Gemini faked","Fast, free, repeatable tests","Fakes can drift from the real API","Record real replies"],
 ["18. Keep hosted Gemini vision for FR-16","Works today","Report promises a Mini VLM","A small local vision model"]],[2.6,2.6,2.2,2.2])
 H("9.2 Open questions for the team",2)
 B("Why ChromaDB, Gemini, MiniLM and SQLite were chosen, so decisions 4 to 8 can move from To confirm to Stated.","Whether FR-16 (Mini VLM) will be built or described as future work.","Whether LangChain or LangGraph will be used (decision 15).","Which numeric targets in section 10 the team accepts.")
@@ -250,7 +236,6 @@ tab(["Item","Design"],[
 ["Environments","Developer laptop with the project .venv; temporary folders per test; same Python and Tesseract versions recorded in each result"],
 ["Gemini in tests","Replaced by a fake that returns stored replies, errors and malformed JSON; the real model only in levels 5 and 6"],
 ["Who","Each developer runs levels 1 to 3 before pushing; the team runs 4 to 6 before each review"]],[2.0,7.6])
-P("Built today: level 1, and a smoke test run before merging. The smoke test runs the unit tests and five browser checks against the running application with the real model. It is a gate, not one of the six levels, and it does not upload documents.")
 H("10.3 Test data",2)
 tab(["Set","Contents","Purpose"],[
 ["Fixtures","Tiny files made by code: 3-page PDF with text, image and mixed page; blank page; DOCX with a table; Hindi TXT; non-UTF-8 TXT; renamed EXE","Unit, integration and API tests; seconds to run"],
@@ -261,12 +246,11 @@ tab(["Set","Contents","Purpose"],[
 P("Each golden-set line holds: id, question, language, category, expected document, page, answer passage, reference answer, and for follow-ups the previous turn. Two team members check each line.")
 H("10.4 Entry and exit criteria",2)
 tab(["Stage","Entry","Exit"],[
-["Before merge (built)","Code committed on a branch","Smoke result GO, or GO WITH WAIVER with reason and approver"],
 ["Every push","Code runs locally","Levels 1 to 3 pass"],
 ["Evaluation run","Corpus indexed with recorded settings; golden set reviewed","Scores saved with settings; no score below the last baseline by more than 0.03"],
 ["Review or submission","Evaluation run done","Acceptance cases TC-01 to TC-14 pass; open defects listed in section 11"]],[2.0,3.8,3.8])
 H("10.5 Test cases",2,True)
-P("UT-01 to UT-03 and UT-05 to UT-09 are now automated in tests/unit (23 passed, 3 known bugs on 31 December 2026). Other results come from isolated runs made for version 0.3, on copies with Gemini replaced by a fake; the code they cover has not changed since, apart from file locations. Fail means the current code does not meet the expected result. Not built means the feature does not exist yet.")
+P("Result today comes from isolated runs on 31 December 2026, on copies of the code and data with Gemini replaced by a fake, unless marked. Fail means the current code does not meet the expected result. Not built means the feature does not exist yet.")
 tab(["ID","Level","Check","Expected","Result today"],[
 ["UT-01","Unit","Chunk length","No chunk over the limit","Pass"],
 ["UT-02","Unit","Text of exactly 1000 characters","One chunk","Fail: chunks of 1000 and 150"],
@@ -337,15 +321,7 @@ H("10.7 Requirement coverage",2,True)
 tab(["Requirement","Tests"],[
 ["FR-01, FR-02 upload and routing","API-03 to API-10, IT-01, UT-05, UT-06, UT-12"],["FR-03 scanned pages","IT-01, OCR-01, TC-08, TC-14"],["FR-04, FR-05 clean and chunk","UT-01 to UT-04"],["FR-06, FR-07 embeddings","UT-04, RT-01"],["FR-08, FR-09 question and retrieval","API-11, API-12, RT-01"],["FR-10, FR-11 grounded answer, evidence","UT-14, API-13 to API-16, AQ-01"],["FR-12 feedback","UT-08, UT-09, API-17, IT-05"],["FR-13 hash check","IT-02 to IT-04"],["v4.0 FR-11 follow-up; session isolation","IT-06, IT-07, TC-09, TC-10"],["v4.0 FR-13 to 15 languages","UT-10, UT-11, ML-01, TC-11 to TC-13"],["Security, P-01, P-05","API-01, API-02, SEC-01 to SEC-05"],["Speed and capacity","PERF-01, PERF-02"]],[3.6,6.0])
 H("10.8 Automation and defects",2)
-P("Built: scripts/smoke/smoke_run.py runs the unit and browser tests and records a verdict; --report adds a Word report. A GitHub workflow, Smoke test evidence, checks on each pull request that the latest code commit has a GO or waived result. It does not run the application. A failed check does not block the Merge button. The process is in docs/testing/SMOKE_TEST_PROCESS.md.")
-tab(["Smoke check","Latest result, 31 December 2026"],[
-["Unit tests","23 passed, 3 known bugs"],
-["Sign-in page loads; wrong password refused","Pass"],
-["Admin sign-in shows the document list (TC-01)","Pass"],
-["User sign-in opens the question page","Pass"],
-["A question gets an answer with sources (TC-05, TC-06)","Fail: HTTP 500, Gemini 403 PERMISSION_DENIED"],
-["Verdict","GO WITH WAIVER, approved by vaibhavchugh1000: the failure is account access, not the code change"]],[4.4,5.2])
-P("Proposed: a second workflow that runs levels 1 to 3 on every push, on Windows with Python 3.12 and Tesseract. Evaluation runs are started by hand because they cost API calls; their results are kept under evals/ with the settings used. Defects are GitHub issues labelled by level and cause (6.6); each fix links its test.")''')
+P("Proposed: a GitHub Actions workflow runs levels 1 to 3 on every push and pull request, on Windows with Python 3.12 and Tesseract installed. Evaluation runs are started by hand because they cost API calls; their result files are committed under evaluation/baselines with the settings used. Defects are GitHub issues labelled by level and cause (6.6); each fix links its test.")''')
 
 # ---------------------------------------------------------------- 11
 ins('H("11.2 Described in reports but not in the code",2)','''tab(["Found while writing tests (31 Dec)","Evidence and effect","Fix"],[
@@ -355,17 +331,13 @@ ins('H("11.2 Described in reports but not in the code",2)','''tab(["Found while 
 ["Fragile uploads","Non-UTF-8 TXT and non-PDF bytes named .pdf give 500 and stay on disk; Hindi filenames are refused","Detect encoding, check signatures, keep Unicode names safely"],
 ["Admin page on a fresh copy","GET /admin returns 500 until data/documents exists","Create the folder at start"]],[2.3,4.6,2.7])
 ''')
-ins('H("12. Glossary",1,True)','''tab(["Found since version 0.3","Evidence and effect","Fix"],[
-["Gemini refuses the configured key","403 PERMISSION_DENIED: the free tier is not available for the key's project. Every question fails with HTTP 500; vision uses the same key","Enable billing or use a key from a project with access; then rerun the smoke test"],
-["Merge check can miss a rerun","smoke_run.py records the latest commit. After a result is committed, a rerun carries that commit, while the check looks for the latest code commit","Record the latest code commit in smoke_run.py"],
-["A manual script has a fixed path","create_scanned_pdf.py reads its image from an earlier Sem-7 folder","Use the sample_data folder"]],[2.3,4.6,2.7])
-H("11.3 Risk assessment",2,True)
+ins('H("12. Glossary",1,True)','''H("11.3 Risk assessment",2,True)
 P("Likelihood and impact are this document's estimates, for the team to adjust.")
 tab(["Risk","Likelihood","Impact","Response"],[
 ["Wrong or partial answers because passages are not found","High: seen in the pilot","High","Decision 12, then measure"],
 ["Final report claims features the code lacks (follow-up, LangGraph, Mini VLM)","High","High at review","Build, or describe as future work (11.2)"],
 ["Unauthorised use or harmful upload if shared","Medium","High","Stage 3 controls before sharing"],
-["Gemini access, quota, outage or model retirement","Happening now (access)","High: no answers","Retries, clear errors, model names in config"],
+["Gemini quota, outage or model retirement","Medium","High: no answers","Retries, clear errors, model names in config"],
 ["No measured results for the final report","Medium","High","Golden set and baseline in Stage 1"],
 ["Index and files drift apart","Medium","Medium","Document registry, delete through the app"],
 ["Private questions kept indefinitely","Low today","Medium","Retention rule"]],[3.6,1.6,1.6,2.8])
@@ -375,7 +347,7 @@ fig("19_roadmap","Roadmap (proposed)",9.4)
 ''')
 
 # ---------------------------------------------------------------- 12
-rep('["Vision model","A model that describes images"]]','["Vision model","A model that describes images"],["Golden set","Fixed questions with known answers and sources, used to score the system"],["Baseline","The scores of the last accepted version, which a change must not fall below"],["Recall@10, MRR","Retrieval scores defined in 10.6"],["Fake (test double)","Code that stands in for Gemini in tests and returns prepared replies"],["Session","One signed-in visit; follow-up context lives only here"],["Ingestion job","One attempt to process one document, with a state"],["Smoke test","A short check before merging that the main paths work"],["Waiver","A written, approved reason to merge although a test failed"]]')
+rep('["Vision model","A model that describes images"]]','["Vision model","A model that describes images"],["Golden set","Fixed questions with known answers and sources, used to score the system"],["Baseline","The scores of the last accepted version, which a change must not fall below"],["Recall@10, MRR","Retrieval scores defined in 10.6"],["Fake (test double)","Code that stands in for Gemini in tests and returns prepared replies"],["Session","One signed-in visit; follow-up context lives only here"],["Ingestion job","One attempt to process one document, with a state"]]')
 
 rep('P("Contents").runs[0].bold=True','_c=P("Contents"); _c.runs[0].bold=True; _c.paragraph_format.page_break_before=True')
 # heading 3 style, after helpers exist

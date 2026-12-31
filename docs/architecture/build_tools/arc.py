@@ -28,7 +28,6 @@ tab(["ID","Requirement","Status","Where, or what is missing"],[
 ["FR-10, FR-11","Grounded answers with evidence","Met","prompt_builder.py; citations are mapped but not checked for support"],
 ["FR-12","Store feedback and retrieval data","Met","feedback_store.py"],
 ["FR-13","Recognise unchanged files by hash","Partly met","Built, but on the web page the filename check normally stops the request first"]],[1.1,3.2,1.0,4.3])
-P("\"Met\" means the code is there. On 31 December 2026 the question requirements (FR-08 to FR-11) could not be shown working, because Gemini refused access for the configured key (11.1).")
 H("1.2 Quality goals",2,True)
 P("The report lists seven quality requirements without ranking them. The order below is a proposal for the team to confirm. Section 10 turns them into testable scenarios.")
 tab(["Priority","Quality","What it means here"],[["1","Traceability","A reader can open the exact passage behind each finding"],["2","Grounding","Answers use the supplied evidence, or say it was not found"],["3","Language support","Questions and documents work in more than one language"],["4","Reliability","A failure is visible, explained and recoverable"],["5","Maintainability","Loading, retrieval and generation can change independently"]],[.8,1.8,7.0])
@@ -41,7 +40,7 @@ H("2.1 Technical",2)
 tab(["Constraint","Consequence"],[
 ["Python 3.12 with pinned packages in requirements.txt","The environment can be recreated, but it is large because it includes PyTorch"],
 ["Tesseract is installed separately and must be on PATH","pip install alone is not enough. This machine has English data only"],
-["A Gemini API key in .env whose Google project has Gemini access, and internet access","No question can be answered offline. Billing, service limits and outages affect the system directly"],
+["A Gemini API key in .env, and internet access","No question can be answered offline. Service limits and outages affect the system directly"],
 ["Relative paths for vector_db/chroma and data/documents","The app must be started from the project folder, or it opens a new empty vector store"],
 ["The embedding model reads at most 128 tokens","Text beyond that is stored but not searchable. Current chunks have a median of 216 tokens"],
 ["Vectors must come from one embedding model","Changing the model means re-indexing every document"]],[4.0,5.6])
@@ -101,9 +100,9 @@ H("7. Deployment view",1,True)
 P("Everything runs on one computer. The server listens only on 127.0.0.1, so other machines cannot reach it.")
 fig("08_deployment","Deployment on a single machine",9.0)
 H("7.1 Setting it up",2,True)
-for t in ["Install Python 3.12 and Tesseract, and add Tesseract language data for each script to be read.","Create a virtual environment and run pip install -r requirements.txt.","Copy .env.example to .env and fill in GEMINI_API_KEY.","From the project folder, run python app.py and open http://127.0.0.1:5000. The first start downloads the embedding model.","For testing, run pip install -r requirements-dev.txt as well. The smoke test also needs Microsoft Edge or Playwright's Chromium."]: doc.add_paragraph(t,style="List Number")
+for t in ["Install Python 3.12 and Tesseract, and add Tesseract language data for each script to be read.","Create a virtual environment and run pip install -r requirements.txt.","Create .env in the project folder with GEMINI_API_KEY.","From the project folder, run python app.py and open http://127.0.0.1:5000. The first start downloads the embedding model."]: doc.add_paragraph(t,style="List Number")
 H("7.2 What Git does not contain",2)
-P("The vector database, uploaded documents, database files, .env, runtime logs and smoke test working files are ignored by Git. A fresh clone therefore starts empty. Back up vector_db, data/documents and feedback.db together, because they refer to each other.")
+P("The vector database, uploaded documents, feedback.db and .env are ignored by Git. A fresh clone therefore starts empty. Back up vector_db, data/documents and feedback.db together, because they refer to each other.")
 H("7.3 Before shared use",2)
 P("A shared deployment would need, at minimum: a production WSGI server, debug mode off, HTTPS, real authentication, an upload size limit, and ingestion moved to a background job. Today an upload keeps its request open until every page is processed.")
 
@@ -141,9 +140,7 @@ tab(["Decision","Reason","Basis","Trade-off","Alternatives"],[
 ["8. SQLite for history and feedback","Local storage for later evaluation is stated. Why SQLite: no server needed","Partly; to confirm","Limited simultaneous writing","PostgreSQL; MongoDB"],
 ["9. JSON answers with evidence IDs","The page should show only the evidence actually used","Stated","Fails if the model breaks the format","Free text with inline citations"],
 ["10. Direct Python calls, no LangChain","The final report v4.0 describes LangChain and LangGraph, but the code uses neither. Likely reason: a fixed sequence needs no framework","To confirm","Session memory would need its own design","LangChain; LangGraph"],
-["11. No memory across sessions","Limits privacy and storage complexity","Stated","Users repeat context","Stored conversation history"],
-["19. Folders by pipeline stage under src/, with placeholders for later areas","A common layout, so new work has an obvious place","Team instruction, 31 December 2026","Many folders are still empty","Folders named by business area (tried, then replaced)"],
-["20. Smoke test before merging, with the result committed","A merge should not break the main paths; the result is evidence for review","Stated in the process document","Costs a Gemini call; the GitHub check reads the result but does not run the app","Run tests in GitHub Actions"]],[2.0,2.9,1.0,1.9,1.8])
+["11. No memory across sessions","Limits privacy and storage complexity","Stated","Users repeat context","Stored conversation history"]],[2.0,2.9,1.0,1.9,1.8])
 
 H("10. Quality requirements",1,True)
 P("The reports ask for these qualities but set no numeric targets, and draft v1.0 notes that benchmark values must still be measured. The scenarios are ready to test once the team fills in the targets.")
@@ -163,7 +160,7 @@ H("11. Risks and technical debt",1,True); H("11.1 Known gaps and fixes",2); old[
 tab(["Language gaps","Evidence and effect","Fix"],[
 ["Scanned Indian-language text","Tesseract has only English data and the code requests no other language, so OCR text from other scripts is unreliable. Gemini vision partly compensates.","Install the language data and pass the language to pytesseract"],
 ["Wrong reply language","An English question was answered in Romanian after a detection error.","Accept only supported languages, fall back to English, or let the user choose"],
-["Few automated tests","Unit tests cover parts of ingestion and feedback. There are no integration or API tests, and uploads are untested.","Add API and integration tests with a fake Gemini"]],[2.0,4.7,2.9])
+["No automated tests","Changes can break behaviour without anyone noticing.","Start with the chunker, page classifier, citation mapping and feedback rules"]],[2.0,4.7,2.9])
 H("11.2 Described in reports but not in the code",2)
 tab(["Feature","Report","Current code"],[["Follow-up questions within a session","Final report v4.0, FR-11","Each question is handled alone"],["LangChain and LangGraph","Final report v4.0, section 6.9","Not imported, and not in requirements.txt"],["Mini VLM","Final report v4.0, FR-16","Page and image understanding is done by a hosted Gemini model"]],[3.2,2.8,3.6])
 P("The reports and the code should be brought into line before final submission, either by building these features or by describing them as future work.")
