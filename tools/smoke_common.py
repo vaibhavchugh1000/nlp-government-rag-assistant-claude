@@ -8,7 +8,8 @@ import subprocess
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SMOKE_DIR = PROJECT_ROOT / "smoke_tests"
+SMOKE_DIR = PROJECT_ROOT / "smoke_tests"          # common: the process document
+REPORTS_DIR = SMOKE_DIR / "reports"               # per user and feature: the evidence
 
 # Branches with these prefixes, or changes touching only these paths, need no smoke run.
 DOC_BRANCH_PREFIXES = ("docs/",)

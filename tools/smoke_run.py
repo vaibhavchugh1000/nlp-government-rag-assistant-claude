@@ -12,8 +12,8 @@ Steps:
  3. Starts the app (python app.py) and waits until it answers.
  4. Runs the unit tests, then the GUI smoke tests, with screenshots.
  5. Stops the app and restores feedback.db, so the run leaves no trace in real data.
- 6. Writes smoke_tests/<user>/<feature>/<run>/Smoke_Test_Report_<feature>_<run>.docx
-    and adds a line to smoke_tests/index.csv.
+ 6. Writes smoke_tests/reports/<user>/<feature>/<run>/Smoke_Test_Report_<feature>_<run>.docx
+    and adds a line to smoke_tests/reports/index.csv.
 Exit code 0 = GO (or GO with waiver), 1 = NO-GO, 2 = could not run.
 """
 import argparse
@@ -30,7 +30,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from smoke_common import PROJECT_ROOT, SMOKE_DIR, feature_from_branch, git, slug  # noqa: E402
+from smoke_common import PROJECT_ROOT, REPORTS_DIR, feature_from_branch, git, slug  # noqa: E402
 import smoke_report  # noqa: E402
 
 APP_URL = "http://127.0.0.1:5000"
@@ -122,7 +122,7 @@ def main():
     user = slug(a.user or git("config", "user.name") or os.environ.get("USERNAME", "unknown"))
     feature = slug(a.feature) if a.feature else feature_from_branch(branch)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    run_dir = SMOKE_DIR / user / feature / stamp
+    run_dir = REPORTS_DIR / user / feature / stamp
     evidence = run_dir / "evidence"
     evidence.mkdir(parents=True)
     commit = git("rev-parse", "HEAD")
@@ -166,7 +166,7 @@ def main():
     meta.update(result)
     (run_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
-    index = SMOKE_DIR / "index.csv"
+    index = REPORTS_DIR / "index.csv"
     new = not index.exists()
     with open(index, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

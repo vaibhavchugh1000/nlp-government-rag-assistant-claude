@@ -1,13 +1,13 @@
 ---
 name: smoke-test
-description: Run the mandatory pre-merge smoke test on the current feature branch - starts the app, runs unit and GUI smoke tests with screenshots, restores feedback.db, and writes a Word evidence report under smoke_tests/<user>/<feature>/. Use before opening or merging any feature pull request.
+description: Run the mandatory pre-merge smoke test on the current feature branch - starts the app, runs unit and GUI smoke tests with screenshots, restores feedback.db, and writes a Word evidence report under smoke_tests/reports/<user>/<feature>/. Use before opening or merging any feature pull request.
 argument-hint: "[feature name] [--waiver \"reason\" --approved-by \"name\"]"
 ---
 
 <!--
   /smoke-test                 -> run on the current branch, feature name taken from the branch
   /smoke-test login fix       -> run with an explicit feature name
-  The rule itself is in CLAUDE.md and smoke_tests/README.md. This file tells Claude how to run it.
+  The rule itself is in CLAUDE.md and smoke_tests/SMOKE_TEST_PROCESS.md. This file tells Claude how to run it.
 -->
 
 # Pre-merge smoke test
@@ -30,5 +30,5 @@ Arguments from the user: $ARGUMENTS
 
 <!-- 4. Report and hand over. -->
 6. Tell the user: verdict, counts (passed, failed, known bugs, skipped), the cause of any failure in plain words, and the report path.
-7. Ask before committing. Commit only the new `smoke_tests/...` run folder and `smoke_tests/index.csv`, with the message `test(smoke): <feature> <verdict> <run id>`.
+7. Ask before committing. Commit only the new `smoke_tests/reports/...` run folder and `smoke_tests/reports/index.csv`, with the message `test(smoke): <feature> <verdict> <run id>`.
 8. NO-GO: do not open or merge a pull request. Offer to fix the cause, or explain the waiver option.

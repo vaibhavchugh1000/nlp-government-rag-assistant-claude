@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from smoke_common import SMOKE_DIR, feature_from_branch, git, is_doc_only, last_code_commit  # noqa: E402
+from smoke_common import REPORTS_DIR, feature_from_branch, git, is_doc_only, last_code_commit  # noqa: E402
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
 
     commit = last_code_commit(a.head)
     feature = feature_from_branch(a.branch)
-    runs = sorted(SMOKE_DIR.glob(f"*/{feature}/*/meta.json"))
+    runs = sorted(REPORTS_DIR.glob(f"*/{feature}/*/meta.json"))
     print(f"Branch {a.branch}, feature folder '{feature}', latest code commit {commit[:8]}")
     print(f"Smoke runs found for this feature: {len(runs)}")
     for path in reversed(runs):
