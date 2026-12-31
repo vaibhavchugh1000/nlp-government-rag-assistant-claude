@@ -20,6 +20,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -87,6 +88,18 @@ def run_pytest(args, junit, env):
     return subprocess.run(cmd, cwd=PROJECT_ROOT, env=env).returncode
 
 
+def scrub(path):
+    """Remove this computer's name and folder paths from a results file before it is committed."""
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r'hostname="[^"]*"', 'hostname="local"', text)
+    for folder, label in ((PROJECT_ROOT, "<project>"), (Path.home(), "<home>")):
+        for variant in (str(folder), folder.as_posix(), str(folder).replace("\\", "\\\\")):
+            text = re.sub(re.escape(variant), label, text, flags=re.IGNORECASE)
+    path.write_text(text, encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--feature", help="feature name (default: taken from the branch name)")
@@ -141,6 +154,8 @@ def main():
             backup.unlink()
             print("feedback.db restored to its state before the run")
     finished = datetime.now()
+    for name in ("results_unit.xml", "results_e2e.xml"):
+        scrub(run_dir / name)
 
     meta = {"run_id": stamp, "user": user, "feature": feature, "branch": branch, "commit": commit,
             "dirty": bool(dirty), "started": started.isoformat(timespec="seconds"),
