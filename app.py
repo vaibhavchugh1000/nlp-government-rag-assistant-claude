@@ -3,11 +3,11 @@ from pathlib import Path
 import traceback
 from werkzeug.utils import secure_filename
 
-from user_pipeline import user_query_pipeline
-from admin_pipeline import process_document
-from get_directory_documents import get_documents
+from src.generation.user_pipeline import user_query_pipeline
+from src.ingestion.admin_pipeline import process_document
+from src.ingestion.catalogue.get_directory_documents import get_documents
 
-from feedback_store import (
+from src.feedback.feedback_store import (
     initialize_feedback_db,
     save_feedback
 )
@@ -15,7 +15,7 @@ from feedback_store import (
 # Initialize the feedback database when the application starts.
 initialize_feedback_db()
 
-app = Flask(__name__, template_folder="gui")
+app = Flask(__name__, template_folder="src/api/pages")
 
 
 # --------------------------------------------------

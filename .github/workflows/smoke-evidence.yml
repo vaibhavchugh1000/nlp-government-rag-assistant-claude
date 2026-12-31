@@ -19,4 +19,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check for a smoke test report
-        run: python tools/check_smoke_evidence.py --branch "${{ github.head_ref }}" --base "origin/${{ github.base_ref }}"
+        run: python scripts/smoke/check_smoke_evidence.py --branch "${{ github.head_ref }}" --base "origin/${{ github.base_ref }}"

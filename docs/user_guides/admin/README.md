@@ -1,0 +1,3 @@
+# admin
+
+Guide for administrators.
