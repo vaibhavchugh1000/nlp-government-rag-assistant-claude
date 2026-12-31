@@ -1,0 +1,4 @@
+# Tools for testing only. The app itself does not need these.
+# Install with:  pip install -r requirements-dev.txt
+pytest>=8
+playwright>=1.40
