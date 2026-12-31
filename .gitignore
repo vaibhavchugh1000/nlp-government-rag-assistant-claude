@@ -18,5 +18,5 @@ data/documents/
 # VS Code
 .vscode/
 
-# Runtime database
-feedback.db
+# Runtime databases (questions, answers and feedback)
+*.db
