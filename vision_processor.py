@@ -12,7 +12,7 @@ load_dotenv()
 
 
 # Name of the environment variable containing the Gemini API key
-API_KEY = "Gemini_API_Key"
+API_KEY = "GEMINI_API_KEY"
 
 api_key = os.getenv(API_KEY)
 
